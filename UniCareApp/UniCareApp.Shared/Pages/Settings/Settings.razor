@@ -1,0 +1,56 @@
+﻿@page "/settings"
+@using UniCareApp.Shared.Dtos
+@using UniCareApp.Shared.Services
+@inject SettingsApiService SettingsService
+@inject IJSRuntime JS
+
+
+<h3>Settings</h3>
+
+@if (settings == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="mb-3">
+        <label>Maintenance Images Number:</label>
+        <input type="number" @bind="settings.MaintinanceImagesNum" class="form-control" />
+    </div>
+    <button class="btn btn-primary" @onclick="SaveSettings">Save</button>
+}
+
+@code {
+    private bool _isJsReady = false;
+    private SettingsDto? settings;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _isJsReady = true;
+
+            settings = await SettingsService.GetSettingsAsync();
+
+            StateHasChanged();
+
+        }
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        settings = await SettingsService.GetSettingsAsync();
+    }
+
+    private async Task SaveSettings()
+    {
+        if (settings != null)
+        {
+            settings = await SettingsService.UpdateSettingsAsync(settings);
+            await JS.InvokeVoidAsync("Swal.fire", new
+            {
+                icon = "success",
+                title = "Success!",
+                text = "data has been saved."
+            });
+        }
+    }
+}

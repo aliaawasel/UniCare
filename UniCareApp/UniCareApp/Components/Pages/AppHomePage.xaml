@@ -1,0 +1,77 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+             x:Class="UniCareApp.Components.Pages.AppHomePage"
+             Padding="20"
+             BackgroundColor="White">
+
+    <!-- Toolbar -->
+    <ContentPage.ToolbarItems>
+
+        <!-- Logout -->
+        <ToolbarItem 
+        Text="{x:Static res:AppResources.Logout}" 
+        IconImageSource="logout.png"
+        Clicked="LogoutButton_Clicked" 
+        Priority="0" 
+        Order="Primary"/>
+
+        <!-- Profile -->
+        <ToolbarItem
+        Text="{x:Static res:AppResources.Profile}"
+        IconImageSource="profile.png"
+        Clicked="OpenProfileMenu"
+        Priority="1"
+        Order="Primary"/>
+
+    </ContentPage.ToolbarItems>
+
+
+    <Grid RowDefinitions="*, Auto, *">
+
+        <BoxView Grid.Row="0"/>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="30"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center">
+
+            <!-- ========== Maintenance Requests ========== -->
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Frame WidthRequest="90" HeightRequest="90"
+                   CornerRadius="45"
+                   HasShadow="True"
+                   Padding="0">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OpenMaintenanceRequests"/>
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FF6F61" Offset="0"/>
+                            <GradientStop Color="#EF5350" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <Image Source="maintenance.png"
+                       WidthRequest="45"
+                       HeightRequest="45"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                </Frame>
+                <Label Text="{x:Static res:AppResources.MaintenanceRequest}"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+
+        </VerticalStackLayout>
+
+        <BoxView Grid.Row="2"/>
+
+    </Grid>
+
+
+</ContentPage>
+
+    
+    

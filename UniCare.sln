@@ -1,0 +1,63 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCare.Api", "UniCare.Api\UniCare.Api.csproj", "{CFB04780-EE69-4C5A-8519-04654BB8E600}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCare.Application", "UniCare.Application\UniCare.Application.csproj", "{0055913F-9AB5-4B18-99DF-88F6D46B0B7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCare.Domain", "UniCare.Domain\UniCare.Domain.csproj", "{4A74DDE4-5705-45FE-BBFD-04EA55024759}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCare.Infrastructure", "UniCare.Infrastructure\UniCare.Infrastructure.csproj", "{B84C699E-692F-4F67-A8EB-D5A0A6D7C45E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCareApp", "UniCareApp\UniCareApp\UniCareApp.csproj", "{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCareApp.Shared", "UniCareApp\UniCareApp.Shared\UniCareApp.Shared.csproj", "{82DC92DA-0D93-495F-B0FC-1C39A6E877C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniCareApp.Web", "UniCareApp\UniCareApp.Web\UniCareApp.Web.csproj", "{AF74891F-7EB3-4484-89B8-DC7D48E2B614}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFB04780-EE69-4C5A-8519-04654BB8E600}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFB04780-EE69-4C5A-8519-04654BB8E600}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFB04780-EE69-4C5A-8519-04654BB8E600}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFB04780-EE69-4C5A-8519-04654BB8E600}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0055913F-9AB5-4B18-99DF-88F6D46B0B7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0055913F-9AB5-4B18-99DF-88F6D46B0B7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0055913F-9AB5-4B18-99DF-88F6D46B0B7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0055913F-9AB5-4B18-99DF-88F6D46B0B7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A74DDE4-5705-45FE-BBFD-04EA55024759}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A74DDE4-5705-45FE-BBFD-04EA55024759}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A74DDE4-5705-45FE-BBFD-04EA55024759}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A74DDE4-5705-45FE-BBFD-04EA55024759}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B84C699E-692F-4F67-A8EB-D5A0A6D7C45E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B84C699E-692F-4F67-A8EB-D5A0A6D7C45E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B84C699E-692F-4F67-A8EB-D5A0A6D7C45E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B84C699E-692F-4F67-A8EB-D5A0A6D7C45E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBFE9688-2AEF-4A35-BE6A-7DDCF9B4FEB6}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{82DC92DA-0D93-495F-B0FC-1C39A6E877C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82DC92DA-0D93-495F-B0FC-1C39A6E877C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82DC92DA-0D93-495F-B0FC-1C39A6E877C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82DC92DA-0D93-495F-B0FC-1C39A6E877C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF74891F-7EB3-4484-89B8-DC7D48E2B614}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF74891F-7EB3-4484-89B8-DC7D48E2B614}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF74891F-7EB3-4484-89B8-DC7D48E2B614}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF74891F-7EB3-4484-89B8-DC7D48E2B614}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9D64C0C4-D0AE-4153-B69C-B36689684A28}
+	EndGlobalSection
+EndGlobal

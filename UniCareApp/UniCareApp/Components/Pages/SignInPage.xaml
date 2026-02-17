@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+             x:Class="UniCareApp.Components.Pages.SignInPage"
+             BackgroundColor="#F4F6F8">
+    <ContentPage.ToolbarItems>
+
+        <!-- Logout -->
+        <ToolbarItem 
+     Text="{x:Static res:AppResources.Language}" 
+     Clicked="OpenLanguageMenuAsync" 
+     Priority="0" 
+     Order="Primary"/>
+
+
+    </ContentPage.ToolbarItems>
+    <VerticalStackLayout Padding="24" Spacing="22">
+
+        <!-- Header -->
+        <VerticalStackLayout Spacing="6">
+            <Label Text="{x:Static res:AppResources.SignIn}"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#1E1E1E"/>
+
+        </VerticalStackLayout>
+
+        <!-- Card -->
+        <Frame CornerRadius="22"
+                   Padding="22"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+            <VerticalStackLayout Spacing="18">
+
+                <!-- Phone -->
+                <Entry x:Name="PhoneEntry"
+                           Placeholder="{x:Static res:AppResources.EnterPhoneNumber}"
+                           Keyboard="Telephone"
+                           HeightRequest="52"/>
+
+
+                <!-- Password -->
+                <Entry x:Name="PasswordEntry"
+                           Placeholder="{x:Static res:AppResources.EnterPassword}"
+                           IsPassword="True"
+                           HeightRequest="52"/>
+
+                <!-- Forgot Password -->
+                <Label Text="{x:Static res:AppResources.ForgotPassword}"
+                           FontSize="13"
+                           TextColor="#138CCD"
+                           HorizontalOptions="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                                Tapped="ForgotPassword_Tapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <!-- Sign Up Button -->
+                <Button Text="{x:Static res:AppResources.SignIn}"
+                            HeightRequest="54"
+                            CornerRadius="14"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            Clicked="SginIn_Clicked">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#138CCD" Offset="0.0"/>
+                            <GradientStop Color="#0F6CB8" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <Label Text="{x:Static res:AppResources.Createnewaccount}"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                    <Label Text="{x:Static res:AppResources.SignUp}"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#138CCD">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer
+                                    Tapped="GoToignUp_Tapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="UniCareApp.Components.Pages.MaintenanceDetailsPage"
+    xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+    Title="Maintenance Request Details"
+    Padding="20"
+    BackgroundColor="White">
+
+    <ContentPage.ToolbarItems>
+        <!-- Profile -->
+        <ToolbarItem
+            Text="{x:Static res:AppResources.Profile}"
+            IconImageSource="profile.png"
+            Clicked="OpenProfileMenu"
+            Priority="1"
+            Order="Primary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15">
+
+            <!-- Loader -->
+            <ActivityIndicator x:Name="Loader"
+                               IsRunning="False"
+                               IsVisible="False"
+                               HorizontalOptions="Center"/>
+
+            <StackLayout x:Name="DetailsLayout"
+                         IsVisible="False"
+                         Spacing="10">
+
+
+
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="{x:Static res:AppResources.Phone}" FontAttributes="Bold" TextColor="Black"/>
+                    <Label x:Name="PhoneLabel" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="{x:Static res:AppResources.SerialNumber}" FontAttributes="Bold" TextColor="Black"/>
+                    <Label x:Name="SerialNumberLabel" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="{x:Static res:AppResources.ProblemDescription}" FontAttributes="Bold" TextColor="Black"/>
+                    <Label x:Name="NoteLabel" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="{x:Static res:AppResources.Status}" FontAttributes="Bold" TextColor="Black"/>
+                    <Frame x:Name="StatusBadge" Padding="5" CornerRadius="5">
+                        <Label x:Name="StatusLabel" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Frame>
+                </HorizontalStackLayout>
+
+            </StackLayout>
+
+            <Label Text="{x:Static res:AppResources.UploadedImages}"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+            <CollectionView x:Name="ImagesCollection"
+                            HeightRequest="150"
+                            ItemsLayout="HorizontalList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="0" Margin="5" CornerRadius="5" HasShadow="True">
+                            <Image Source="{Binding}" WidthRequest="100" HeightRequest="100" Aspect="AspectFill">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Image_Tapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="{x:Static res:AppResources.Back}" Clicked="Back_Clicked" HorizontalOptions="Start"/>
+            <Grid x:Name="LightboxOverlay" IsVisible="False" BackgroundColor="#80000000">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Image x:Name="LightboxImage" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Button Text="{x:Static res:AppResources.Close}"
+                Grid.Row="1"
+                HorizontalOptions="Center"
+                Margin="0,10"
+                Clicked="CloseLightbox"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <!-- Lightbox لتكبير الصورة -->
+
+</ContentPage>

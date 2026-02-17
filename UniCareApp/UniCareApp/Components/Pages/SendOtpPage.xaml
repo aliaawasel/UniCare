@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniCareApp.Components.Pages.SendOtpPage"
+                 xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+             Title="Send Otp">
+    <VerticalStackLayout Padding="24" Spacing="22">
+
+        <!-- Header -->
+        <Label Text="{x:Static res:AppResources.ResetPassword}"
+           FontSize="30"
+           FontAttributes="Bold"
+           TextColor="#1E1E1E"/>
+
+        <!-- 📞 Phone Card -->
+        <Frame x:Name="PhoneStack"
+           CornerRadius="22"
+           Padding="22"
+           BackgroundColor="White"
+           HasShadow="True">
+
+            <VerticalStackLayout Spacing="18">
+                <Entry x:Name="PhoneEntry"
+                   Placeholder="{x:Static res:AppResources.EnterPhoneNumber}"
+                   Keyboard="Telephone"
+                   HeightRequest="52"/>
+
+                <Button Text="{x:Static res:AppResources.SendOTP}"
+                    HeightRequest="54"
+                    CornerRadius="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    Clicked="SendOtp_Clicked">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#138CCD" Offset="0.0"/>
+                            <GradientStop Color="#0F6CB8" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- 🔐 OTP Card -->
+        <Frame x:Name="OtpStack"
+           CornerRadius="22"
+           Padding="22"
+           BackgroundColor="White"
+           HasShadow="True"
+           IsVisible="False">
+
+            <VerticalStackLayout Spacing="15">
+                <Label Text="{x:Static res:AppResources.EnterOTP}"
+                   FontSize="16"
+                   TextColor="#212121"/>
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Entry x:Name="Otp0" StyleId="0" WidthRequest="50" MaxLength="1"
+                       Keyboard="Numeric" TextChanged="Otp_TextChanged"
+                       HorizontalTextAlignment="Center"/>
+                    <Entry x:Name="Otp1" StyleId="1" WidthRequest="50" MaxLength="1"
+                       Keyboard="Numeric" TextChanged="Otp_TextChanged"
+                       HorizontalTextAlignment="Center"/>
+                    <Entry x:Name="Otp2" StyleId="2" WidthRequest="50" MaxLength="1"
+                       Keyboard="Numeric" TextChanged="Otp_TextChanged"
+                       HorizontalTextAlignment="Center"/>
+                    <Entry x:Name="Otp3" StyleId="3" WidthRequest="50" MaxLength="1"
+                       Keyboard="Numeric" TextChanged="Otp_TextChanged"
+                       HorizontalTextAlignment="Center"/>
+                    <Entry x:Name="Otp4" StyleId="4" WidthRequest="50" MaxLength="1"
+                       Keyboard="Numeric" TextChanged="Otp_TextChanged"
+                       HorizontalTextAlignment="Center"/>
+                </HorizontalStackLayout>
+
+                <Button Text="{x:Static res:AppResources.ValidateOTP}"
+                    TextColor="White"
+                    BackgroundColor="#28a745"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="ValidateOtp_Clicked"/>
+
+                <Label x:Name="OtpMsgLabel" TextColor="Red"/>
+
+                <Button Text="{x:Static res:AppResources.ResendOTP}"
+                    BackgroundColor="#ffc107"
+                    TextColor="Black"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="ResendOtp_Clicked"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Reset Password -->
+        <Frame x:Name="PasswordStack"
+       CornerRadius="10"
+       Padding="15"
+       BackgroundColor="#F5F5F5"
+       HasShadow="True"
+       IsVisible="False">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="{x:Static res:AppResources.SetNewPassword}"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="#212121"/>
+
+                <Entry x:Name="NewPasswordEntry"
+               Placeholder="{x:Static res:AppResources.NewPassword}"
+               IsPassword="True"/>
+
+                <Entry x:Name="ConfirmPasswordEntry"
+               Placeholder="{x:Static res:AppResources.ConfirmPassword}"
+               IsPassword="True"/>
+
+                <Button Text="{x:Static res:AppResources.Save}"
+                HeightRequest="50"
+                CornerRadius="8"
+                TextColor="White"
+                Clicked="SavePassword_Clicked"
+                BackgroundColor="#28a745"/>
+
+                <Label x:Name="PasswordMsgLabel"
+               TextColor="Red"
+               FontSize="14"/>
+
+            </VerticalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>

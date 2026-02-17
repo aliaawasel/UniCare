@@ -1,0 +1,265 @@
+﻿@page "/maintenance-requests"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+@using System.Linq
+@using UniCare.Domain.Enums
+@using UniCareApp.Shared.Dtos
+@using UniCareApp.Shared.Services
+@inject MaintenanceRequestApiService MaintenanceRequestApiService
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Maintenance Requests</h2>
+</div>
+
+
+@if (requests == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-light text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Serial Number</th>
+                    <th>Model</th>
+                    <th>Problem Description</th>
+                    <th>Images</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                @foreach (var item in requests)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Device.Customer?.UserName</td>
+                        <td>@item.Device.Customer?.PhoneNumber</td>
+                        <td>@item.Device.SerialNumber</td>
+                        <td>@item.Device.Model</td>
+                        <td>@item.ProblemDescription</td>
+                        <td>
+                            <button class="btn btn-info btn-sm" disabled="@(item.Images == null || !item.Images.Any())"
+                                    @onclick="() => OpenImagesModal(item.Images)">
+                                @(item.Images != null && item.Images.Any() ? "View Images" : "No Images available")
+                            </button>
+                        </td>
+                        <td>@item.StatusName</td>
+                        <td>
+                            <button class="btn btn-success btn-sm" @onclick="() => OpenModal(item.Id)">Change Status</button>
+                            <button class="btn btn-warning btn-sm" @onclick="() => ViewHistory(item.Id)">View History</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@if (isImagesModalOpen)
+{
+    <div class="modal show d-block" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Uploaded Images</h5>
+                    <button type="button" class="btn-close" @onclick="CloseImagesModal"></button>
+                </div>
+                <div class="modal-body d-flex flex-wrap justify-content-center">
+                    @foreach (var img in currentImages)
+                    {
+                        <img src="@($"https://resellerapi.runasp.net{img}")"
+                             class="img-thumbnail m-2" 
+                             style="width:100px;height:100px;object-fit:cover;cursor:pointer;"
+                             @onclick="() => OpenLightbox(img)" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+<!-- Lightbox لتكبير الصورة -->
+@if (isLightboxOpen)
+{
+    <div class="modal show d-block" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center">
+                    <img src="@($"https://resellerapi.runasp.net{currentLightboxImage}")" class="img-fluid"/>
+                    <button class="btn btn-secondary mt-2" @onclick="CloseLightbox">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+<!-- Modal -->
+@if (isModalOpen)
+{
+    <div class="modal show d-block" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Request Status</h5>
+                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Select Status</label>
+                        <select class="form-select" @bind="selectedStatusId">
+                            <option disabled selected>Choose Status</option>
+                            @foreach (var s in statuses)
+                            {
+                                <option value="@((int)s)">@GetDisplayName(s)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="CloseModal">Close</button>
+                        <button class="btn btn-primary" @onclick="UpdateStatus">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+@code {
+    private List<MaintenanceRequestDTO>? requests;
+    private List<MaintenanceRequestStatus> statuses = new();
+    private bool isModalOpen = false;
+    private int? selectedRequestId;
+    private int? selectedStatusId;
+    private bool _isJsReady = false;
+    private bool isImagesModalOpen = false;      // <--- متغير المودال للصور
+    private bool isLightboxOpen = false;         // <--- لازم يتعرف هنا
+
+    private List<string> currentImages = new();  // الصور الحالية في المودال
+    private string currentLightboxImage = string.Empty; // الصورة المكبرة
+
+    private bool _loaded = false;
+    protected override void OnInitialized()
+    {
+        statuses = Enum
+            .GetValues(typeof(MaintenanceRequestStatus))
+            .Cast<MaintenanceRequestStatus>()
+            .ToList();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_loaded)
+        {
+            _loaded = true;
+            _isJsReady = true;
+
+            await JS.InvokeVoidAsync("console.log", "JS Ready ✅");
+
+            requests = await MaintenanceRequestApiService.GetAllRequestsAsync();
+            StateHasChanged();
+        }
+    }
+
+
+  
+
+    private void OpenModal(int? id)
+    {
+        selectedRequestId = id;
+        isModalOpen = true;
+    }
+
+    private void CloseModal()
+    {
+        isModalOpen = false;
+        selectedStatusId = null;
+    }
+
+    private async Task UpdateStatus()
+    {
+        if (!_isJsReady)
+            return;
+
+        if (selectedRequestId == null || selectedStatusId == null)
+            return;
+
+        var req = requests?.FirstOrDefault(r => r.Id == selectedRequestId);
+        if (req == null) return;
+
+        req.Status = selectedStatusId.Value; // ✅ هنا الحل
+
+        var result = await MaintenanceRequestApiService.UpdateStatus(selectedRequestId.Value, selectedStatusId.Value);
+
+        if (result.IsSuccessStatusCode)
+        {
+            await JS.InvokeVoidAsync("Swal.fire", new
+            {
+                icon = "success",
+                title = "تم التحديث!",
+                text = "تم تحديث الحالة بنجاح"
+            });
+
+            requests = await MaintenanceRequestApiService.GetAllRequestsAsync();
+            CloseModal();
+            StateHasChanged();
+        }
+        else
+        {
+            await JS.InvokeVoidAsync("Swal.fire", new
+            {
+                icon = "error",
+                title = "خطأ!",
+                text = "حدث خطأ أثناء تحديث الحالة"
+            });
+        }
+    }
+
+    private void ViewHistory(int? id)
+    {
+        Navigation.NavigateTo($"/maintenance-requests/history/{id}");
+    }
+
+    private static string GetDisplayName(Enum value)
+    {
+        var field = value.GetType().GetField(value.ToString());
+        var attribute = field?.GetCustomAttribute<DisplayAttribute>();
+        return attribute?.Name ?? value.ToString();
+    }
+
+    private void OpenImagesModal(List<string> images)
+    {
+        currentImages = images;
+        isImagesModalOpen = true;
+    }
+
+    private void CloseImagesModal()
+    {
+        isImagesModalOpen = false;
+        // currentImages.Clear();
+    }
+
+    private void OpenLightbox(string img)
+    {
+        currentLightboxImage = img;
+        isLightboxOpen = true;
+    }
+
+    private void CloseLightbox()
+    {
+        isLightboxOpen = false;
+        currentLightboxImage = string.Empty;
+    }
+   
+}

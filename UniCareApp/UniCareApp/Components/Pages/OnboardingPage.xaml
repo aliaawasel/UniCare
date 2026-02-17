@@ -1,0 +1,60 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniCareApp.Components.Pages.OnboardingPage"
+             BackgroundColor="#138ccd">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- Slides -->
+        <CarouselView x:Name="Carousel"
+                      ItemsSource="{Binding Slides}"
+                      Position="{Binding Position, Mode=TwoWay}">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="30" RowDefinitions="2*, *, *">
+
+                        <Image Grid.Row="0"
+                               Aspect="AspectFit"
+                               Source="{Binding Image}" />
+
+                        <Label Grid.Row="1"
+                               Text="{Binding Title}"
+                               FontSize="28"
+                               HorizontalTextAlignment="Center"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Label Grid.Row="2"
+                               Text="{Binding Description}"
+                               FontSize="16"
+                               HorizontalTextAlignment="Center"
+                               Opacity="0.9"
+                               TextColor="White"/>
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Footer -->
+        <StackLayout Grid.Row="1" Spacing="20" Padding="20">
+
+            <!-- Indicators -->
+            <IndicatorView IndicatorsShape="Circle"
+                           IndicatorColor="#66FFFFFF"
+                           SelectedIndicatorColor="White"
+                           IndicatorSize="10"
+                           HorizontalOptions="Center"
+                           ItemsSource="{Binding Slides}"
+                           Position="{Binding Position}" />
+
+            <!-- Button -->
+            <Button Text="{Binding ButtonText}"
+                    Command="{Binding NextCommand}"
+                    HeightRequest="50"
+                    BackgroundColor="#777"
+                    TextColor="White"
+                    CornerRadius="12" />
+        </StackLayout>
+
+    </Grid>
+</ContentPage>

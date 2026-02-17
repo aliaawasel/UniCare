@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="UniCareApp.Components.Pages.MaintenanceRequestsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:UniCareApp.Converters"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+    Title="{x:Static res:AppResources.MYMaintenanceRequests}"
+    BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:MaintenanceStatusColorConverter x:Key="MaintenanceStatusColorConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.ToolbarItems>
+
+        <!-- Profile -->
+        <ToolbarItem
+        Text="{x:Static res:AppResources.Profile}"
+        IconImageSource="profile.png"
+        Clicked="OpenProfileMenu"
+        Priority="1"
+        Order="Primary" />
+
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+
+        <!-- ================= MAIN CONTENT ================ -->
+        <Grid Padding="20" RowDefinitions="Auto, *">
+
+            <!-- Header -->
+            <StackLayout Grid.Row="0" Spacing="10">
+                <Label Text="{x:Static res:AppResources.MaintenanceRequest}"></Label>
+
+                <Button Text="{x:Static res:AppResources.AddNewRequest}" Clicked="OpenAddModal"/>
+                <ActivityIndicator x:Name="Loader" IsRunning="False" IsVisible="False"/>
+                <Frame Padding="10" CornerRadius="10" BackgroundColor="#F5F5F5">
+                    <HorizontalStackLayout Spacing="10">
+                        <Entry x:Name="SearchSerialEntry"
+               Placeholder="{x:Static res:AppResources.Search}"
+               HorizontalOptions="FillAndExpand"/>
+
+                        <Button Text="{x:Static res:AppResources.Search}"
+                Clicked="SearchBySerial_Clicked"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+            </StackLayout>
+
+            <!-- List -->
+            <CollectionView
+                Grid.Row="1"
+                x:Name="RequestsCollection"
+                ItemsSource="{Binding Requests}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" CornerRadius="5" Margin="10" BorderColor="Gray">
+
+                            <VerticalStackLayout Spacing="15">
+
+                                <HorizontalStackLayout>
+                                    <Label TextColor="Black"  Text="{x:Static res:AppResources.SerialNumber}" FontAttributes="Bold" />
+                                    <Label TextColor="Black" Text="{Binding Device.SerialNumber }" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <Label TextColor="Black"  Text="{x:Static res:AppResources.Model}" FontAttributes="Bold" />
+                                    <Label TextColor="Black" Text="{Binding Device.Model }" />
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout>
+                                    <Label TextColor="Black"  Text="{x:Static res:AppResources.ProblemDescription}" FontAttributes="Bold" />
+                                    <Label TextColor="Black" Text="{Binding ProblemDescription}" LineBreakMode="WordWrap"/>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout>
+                                    <Label TextColor="Black" Text="{x:Static res:AppResources.Date}" FontAttributes="Bold"/>
+                                    <Label TextColor="Black"
+                                    Text="{Binding CreatedAt, StringFormat='{0:yyyy-MM-dd}'}" />
+                                </HorizontalStackLayout>
+
+
+                                <Frame Padding="5,2" CornerRadius="10" HasShadow="False"
+                                       BackgroundColor="{Binding Status, Converter={StaticResource MaintenanceStatusColorConverter}}"
+                                       VerticalOptions="Center">
+                                    <Label TextColor="White"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           Text="{Binding StatusName}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+
+
+
+                                <Button Text="{x:Static res:AppResources.ViewDetails}" Clicked="ViewDetails"/>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+
+        <!-- ================= POPUP OVERLAY ================ -->
+        <Grid x:Name="AddModal"
+      IsVisible="False"
+      BackgroundColor="#80000000"
+      VerticalOptions="Fill"
+      HorizontalOptions="Fill">
+
+            <ScrollView VerticalOptions="Center" HorizontalOptions="Center">
+                <StackLayout BackgroundColor="White"
+                     Padding="20"
+                     WidthRequest="300"
+                     Spacing="15">
+
+                    <Label Text="{x:Static res:AppResources.AddNewRequest}"
+                   FontAttributes="Bold"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="#295eaa"/>
+
+                    <!-- Serial -->
+                    <Label Text="{x:Static res:AppResources.SerialNumber}" FontAttributes="Bold" TextColor="Black"/>
+                    <Entry x:Name="SerialNumberEntry" Placeholder="Enter Serial Number"/>
+                    <Label Text="{x:Static res:AppResources.Model}" FontAttributes="Bold" TextColor="Black"/>
+                    <Entry x:Name="Model" Placeholder="Enter Model "/>
+
+                    <Label Text="{x:Static res:AppResources.ProblemDescription}"  FontAttributes="Bold" TextColor="Black"/>
+                    <Editor x:Name="NoteEntry" Placeholder="ProblemDescription" AutoSize="TextChanges"/>
+                    <!-- Select Address -->
+                    <!-- Select Address -->
+                    <Label Text="{x:Static res:AppResources.Address}"
+       FontAttributes="Bold"
+       TextColor="Black"/>
+
+                    <Picker x:Name="AddressPicker"
+        Title="{x:Static res:AppResources.SelectAddress}"
+        ItemDisplayBinding="{Binding DisplayName}" />
+
+                    <!-- OPEN CAMERA BUTTON -->
+                    <Button Text="{x:Static res:AppResources.ScanBarcode}"
+                    Clicked="OpenScanner"
+                    BackgroundColor="#138ccd"
+                    TextColor="White"/>
+
+                    <Grid x:Name="CameraContainer"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Center"
+                  HeightRequest="0"
+                  WidthRequest="200"
+                  IsVisible="False"/>
+
+                    <!-- Upload Images -->
+                    <Button Text="Upload Images" Clicked="PickImages"/>
+
+                    <!-- CollectionView للصور -->
+                    <CollectionView x:Name="ImagesCollection"
+                            HeightRequest="100"
+                            ItemsLayout="HorizontalList"
+                            IsVisible="False">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding}" WidthRequest="100" HeightRequest="100"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Buttons -->
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Button Text="{x:Static res:AppResources.Save}"
+                                Clicked="SaveRequest"
+                                BackgroundColor="#28a745"
+                                TextColor="White"
+                                WidthRequest="120"/>
+
+
+                        <Button Text="{x:Static res:AppResources.Close}"
+                        Clicked="CloseModal"
+                        BackgroundColor="#6c757d"
+                        TextColor="White"
+                        WidthRequest="120"/>
+                    </HorizontalStackLayout>
+
+                </StackLayout>
+            </ScrollView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "902027452236",
+    "project_id": "unicare-d4414",
+    "storage_bucket": "unicare-d4414.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:902027452236:android:fbf43f16d78ac81990b9e9",
+        "android_client_info": {
+          "package_name": "com.motdev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjAKZ5CJVLsEnQxphLhEvuOhbOD8P8atw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

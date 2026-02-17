@@ -1,0 +1,174 @@
+﻿@page "/"
+@layout EmptyLayout
+@inject AccountApiService AccountService
+@inject NavigationManager Navigation
+@inject IFormFactor FormFactor
+@inject AccountApiService AccountService
+@inject NavigationManager Navigation
+@inject ISecureStorageService SecureStorage
+@inject CustomAuthStateProvider AuthStateProvider
+@using System.Net.Http.Json
+@using UniCareApp.Shared.Dtos
+@using UniCareApp.Shared.Interfaces
+@using UniCareApp.Shared.Layout
+@using UniCareApp.Shared.Services
+@inject HttpClient Http
+
+
+<h2 class="fw-bold mb-4 text-center">UniCare</h2>
+
+@*     <h2 class="fw-bold mb-5 text-center">Log in now</h2>
+ *@
+<div class="p-5 bg-image text-center text-white" style="
+            background-image: url('https://mdbootstrap.com/img/new/textures/full/171.jpg');
+            height: 300px;
+            ">
+</div>
+
+<div class="card mx-4 mx-md-5 shadow-5-strong bg-body-tertiary" style="
+            margin-top: -100px;
+            backdrop-filter: blur(30px);
+            ">
+    <div class="card-body py-5 px-md-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-lg-8">
+
+                <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+
+                    <div class="mb-4">
+                        <label class="form-label" for="username">UserName</label>
+                        <InputText id="username" class="form-control" @bind-Value="loginModel.UserName" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="input-group">
+                            <InputText id="password" class="form-control" type="@passwordType" @bind-Value="loginModel.Password" />
+                            <button type="button" class="btn btn-outline-secondary" @onclick="TogglePassword">
+                                <i class="@passwordIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-check d-flex justify-content-center mb-4">
+                        <InputCheckbox class="form-check-input me-2" @bind-Value="loginModel.RememberMe" />
+                        <label class="form-check-label">Remember Me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block mb-4" disabled="@isLoadingLogin">
+                        @if (isLoadingLogin)
+                        {
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            <span class="ms-2">Logging in</span>
+                        }
+                        else
+                        {
+                            <span>Log In</span>
+                        }
+                    </button>
+                </EditForm>
+
+                @if (!string.IsNullOrEmpty(message))
+                {
+                    <div class="alert alert-danger text-center">@message</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-danger text-center">@message</div>
+}
+
+@code {
+    private AppLoginDto loginModel = new();
+    private string message;
+    private string passwordType = "password";
+    private string passwordIcon = "fa fa-eye";
+    bool isLoadingOtp = false;
+    bool isLoadingValidate = false;
+    bool isLoadingLogin = false;
+
+    private async Task HandleLogin()
+    {
+        isLoadingLogin = true;
+        var response = await AccountService.LoginAsync(loginModel);
+
+        if (response.Success)
+        {
+            if (AuthStateProvider is CustomAuthStateProvider customProvider)
+            {
+                var token = await SecureStorage.GetAsync("auth_token");
+                customProvider.NotifyUserAuthentication(token);
+            }
+
+            Navigation.NavigateTo("/Customers", forceLoad: true);
+        }
+        else
+        {
+            message = "Invalid login.";
+        }
+        isLoadingLogin = false;
+    }
+
+
+
+    private void TogglePassword()
+    {
+        if (passwordType == "password")
+        {
+            passwordType = "text";
+            passwordIcon = "fa fa-eye-slash";
+        }
+        else
+        {
+            passwordType = "password";
+            passwordIcon = "fa fa-eye";
+        }
+    }
+
+    private string msgOtp = "";
+
+    string phoneNumber = "";
+    string msg = "";
+    bool isOtpSent = false;
+    string[] otpInputs = new string[6];
+
+
+
+    private void OnOtpInput(int index, string? value)
+    {
+        if (otpInputs == null || index < 0 || index >= otpInputs.Length)
+            return;
+
+        otpInputs[index] = value ?? "";
+    }
+
+
+
+    private string MaskedPhone()
+    {
+        if (string.IsNullOrEmpty(phoneNumber)) return "";
+        return new string('*', Math.Max(0, phoneNumber.Length - 4)) + phoneNumber[^4..];
+    }
+    public class ApiResponse
+    {
+        public bool Success { get; set; }
+        public string? Message { get; set; }
+        public string? Phone { get; set; }
+    }
+
+}
+
+
+
+
+
+
+
+

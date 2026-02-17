@@ -1,0 +1,135 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="UniCareApp.Components.Pages.AddressesPage"
+    xmlns:res="clr-namespace:UniCareApp.Resources.Strings"
+    BackgroundColor="#F5F5F5">
+
+    <Grid>
+        <Grid Padding="16" RowDefinitions="Auto,*">
+
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Button Text="{x:Static res:AppResources.AddNewAddress}"
+                        Grid.Column="1"
+                        Padding="14,6"
+                        FontSize="14"
+                        CornerRadius="20"
+                        BackgroundColor="#138CCD"
+                        TextColor="White"
+                        Clicked="OpenAddModal"/>
+            </Grid>
+
+            <!-- Addresses List -->
+            <CollectionView Grid.Row="1"
+                            Margin="0,15,0,0"
+                            ItemsSource="{Binding Addresses}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="14"
+           Margin="0,0,0,12"
+           CornerRadius="14"
+           BackgroundColor="White"
+           HasShadow="True">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label FontSize="14" TextColor="Black">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} : {1}">
+                                            <Binding Source="{x:Static res:AppResources.Governorate}" />
+                                            <Binding Path="Governorate" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+
+
+                                <Label FontSize="14" TextColor="Black">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} : {1}">
+                                            <Binding Source="{x:Static res:AppResources.City}" />
+                                            <Binding Path="City" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+
+                                <Label FontSize="14" TextColor="Black">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} : {1}">
+                                            <Binding Source="{x:Static res:AppResources.Street}" />
+                                            <Binding Path="Street" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+
+        <!-- Add Modal -->
+        <Grid x:Name="AddModal"
+              IsVisible="False"
+              BackgroundColor="#99000000"
+              VerticalOptions="Fill"
+              HorizontalOptions="Fill">
+
+            <ScrollView VerticalOptions="Center" HorizontalOptions="Center">
+                <Frame BackgroundColor="White"
+                       Padding="20"
+                       WidthRequest="320"
+                       CornerRadius="20">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="{x:Static res:AppResources.AddNewAddress}"
+                               FontAttributes="Bold"
+                               FontSize="20"
+                               TextColor="Black"
+                               HorizontalOptions="Center"/>
+
+                        <Entry x:Name="GovernorateEntry"
+                               Placeholder="{x:Static res:AppResources.Governorate}"
+                               TextColor="Black"/>
+                        <Entry x:Name="CityEntry"
+                               Placeholder="{x:Static res:AppResources.City}"
+                               TextColor="Black"/>
+                        <Editor x:Name="StreetEntry"
+                                Placeholder="{x:Static res:AppResources.Street}"
+                                AutoSize="TextChanges"
+                                TextColor="Black"/>
+                        <Entry x:Name="LocationEntry"
+                               Placeholder="{x:Static res:AppResources.Location}"
+                               TextColor="Black"/>
+
+                        <HorizontalStackLayout Spacing="12"
+                                               HorizontalOptions="Center">
+                            <Button Text="{x:Static res:AppResources.Save}"
+                                    WidthRequest="130"
+                                    CornerRadius="16"
+                                    BackgroundColor="#28A745"
+                                    TextColor="White"
+                                    Clicked="SaveAddress_Clicked"/>
+                            <Button Text="{x:Static res:AppResources.Close}"
+                                    WidthRequest="130"
+                                    CornerRadius="16"
+                                    BackgroundColor="#6C757D"
+                                    TextColor="White"
+                                    Clicked="CloseModal"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+            </ScrollView>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

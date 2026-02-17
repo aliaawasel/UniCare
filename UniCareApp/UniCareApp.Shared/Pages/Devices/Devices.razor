@@ -1,0 +1,88 @@
+﻿@page "/devices"
+
+@using UniCareApp.Shared.Dtos
+@using UniCareApp.Shared.Services
+
+@inject DeviceApiService DeviceService
+@inject IJSRuntime JS
+
+<h3>All Devices</h3>
+
+@if (devices == null)
+{
+    <p><em>Loading devices...</em></p>
+}
+else if (!devices.Any())
+{
+    <div class="alert alert-info">
+        No devices found.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <p class="text-muted">
+                List of all registered devices with customer information
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th>#</th>
+                            <th>Model</th>
+                            <th>Serial Number</th>
+                            <th>Customer Code</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-center">
+                        @foreach (var device in devices)
+                        {
+                            <tr>
+                                <td>@device.Id</td>
+                                <td>@device.Model</td>
+                                <td>@device.SerialNumber</td>
+
+                                @if (device.Customer != null)
+                                {
+                                    <td>@device.Customer.UserCode</td>
+                                    <td>
+                                        @device.Customer.FirstName
+                                        @device.Customer.LastName
+                                    </td>
+                                    <td>@device.Customer.PhoneNumber</td>
+                                }
+                                else
+                                {
+                                    <td colspan="4" class="text-muted">
+                                        No customer data
+                                    </td>
+                                }
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+    private List<DeviceDto>? devices;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDevices();
+    }
+
+    private async Task LoadDevices()
+    {
+        devices = await DeviceService.GetAllDevicesAsync();
+    }
+}

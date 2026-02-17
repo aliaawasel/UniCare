@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="UniCareApp.Components.Pages.RegisterationPage"
+    BackgroundColor="#F4F6F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="22">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Sign Up"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#1E1E1E"/>
+
+                <Label Text="Enter Your Information"
+                       FontSize="14"
+                       TextColor="Gray"/>
+            </VerticalStackLayout>
+
+            <!-- Card -->
+            <Frame CornerRadius="22"
+                   Padding="22"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- Phone -->
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="Enter Phone Number"
+                           Keyboard="Telephone"
+                           HeightRequest="52"/>
+
+                    <!-- Email -->
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="Enter Your Email"
+                           Keyboard="Email"
+                           HeightRequest="52"/>
+
+                    <!-- Password -->
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Enter Password"
+                           IsPassword="True"
+                           HeightRequest="52"/>
+
+                    <!-- Sign Up Button -->
+                    <Button Text="Sign Up"
+                            HeightRequest="54"
+                            CornerRadius="14"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            Clicked="Register_Clicked">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#138CCD" Offset="0.0"/>
+                                <GradientStop Color="#0F6CB8" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+
+                    <!-- Login -->
+                    <HorizontalStackLayout HorizontalOptions="Center">
+                        <Label Text="You have an account?"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                        <Label Text=" Sign in"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#138CCD">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="GoToLogin_Tapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
